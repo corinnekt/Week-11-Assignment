@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- this <head></head> part of the html document holds the metadata of the document-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+    <!--link css file to reference css code file: the link relationship is the style sheet which is referenced in the hypertext from the file name-->
+    <link rel="stylesheet" href="styles.css">
+    <!--link to the bootstrap library in relation to the stylesheet from the hypertext of the file pathway -->
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+</head>
+<!--the <body></body > portion of the html document holds the code that will be displayed in the browser-->
+
+<!--background color using bootstrap color label-->
+    <body class="bg-info"> 
+    <!--make the whole div a class to allow all the elements nested inside it to be formatted center-->
+    <div id="game" class="container text-center">
+        <!--make separate divs for each section to more easily target them for css styling -->
+        <div>
+            <h1 class="container p-5">Tic Tac Toe</h1> 
+        </div>
+
+        <!--Separate div for the players heading to create a row with columns to more easily control sizing and styling-->
+        <div id="players" class="row pb-3">
+            <!--gave each player a unique id to target them for specific javascript functions-->
+            <div id="player-x" class="col">Player ✖️</div>
+            <!--extra column to space player headings out-->
+            <div id="empty-col" class="col"></div>
+            <!--unique id for each player with text to show player x vs player o-->
+            <div id="player-o" class="col">Player ⭕</div>
+        </div>
+
+        <!--Alerts given a container to establish a space for them to live with an id to call their javascript functions and a class to allow for proper alignment-->
+        <div id="alert--container" class="container container-align-center">
+            <!--each alert given a unique id to target them in specific javascript functions to alert at specific conditions of the gameplay-->
+            <div id="alert-start" class="alert alert-primary">Click Start</div>
+            <!--winner alert not labeled here because it will change depending on the game outcome-->
+            <div id="alert-winner" class="alert alert-success" role="alert"></div>
+            <div id="alert-draw" class="alert alert-danger" role="alert">
+                It's a DRAW! Game Over!
+            </div>
+        </div>
+        
+        <!--Create a Tic-Tac-Toe game grid using your HTML element of choice.-->
+        <!--Gameboard given an id to target for javascript, and class for css styling-->
+        <div id="gameboard" class="container border-black bg-white">
+            <!--game grid given a unique id to target for specific gameplay functions, styled in bootstrap rows and columns to create a grid-->
+            <div id="grid-row" class="row">
+                <!--each cell given a unique id to match a coresponding index with javascript functions, and classes tyled for grid asthetics-->
+                <div id="cell0" class="cell col border border-black"></div>
+                <div id="cell1" class="cell col border border-black"></div>
+                <div id="cell2" class="cell col border border-black"></div>
+            </div>
+            <div id="grid-row" class="row">
+                <div id="cell3" class="cell col border border-black"></div>
+                <div id="cell4" class="cell col border border-black"></div>
+                <div id="cell5" class="cell col border border-black"></div>
+            </div>
+            <div id="grid-row" class="row">
+                <div id="cell6" class="cell col border border-black"></div>
+                <div id="cell7" class="cell col border border-black"></div>
+                <div id="cell8" class="cell col border border-black"></div>
+            </div>
+        </div>
+        
+        <!--created a container to allow the buttons to be vertically stacked-->
+        <div class="button container pt-5 col-3 mx-auto btn-group-vertical">
+            <!--style cuttons to control sizing and spacing, with ids to target in javascript functions-->
+            <button id="startBtn" class="btn btn-lg bg-white mb-3 border-success">Start</button>
+            <button id="restartBtn" class="btn btn-lg bg-white border-black">Clear</button>
+        </div>
+    </div>
+    
+
+    <!--The .js files are put at the bottom of the document to allow the rest of the html, css and bootstrap code to run uninterrupted-->
+    <script src="node_modules/jquery/dist/jquery.js"></script>
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <script src="ticTacToe.js"></script>
+</body>
+</html>
